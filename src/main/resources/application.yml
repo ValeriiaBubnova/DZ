@@ -1,0 +1,26 @@
+spring:
+  datasource:
+    url: jdbc:postgresql://localhost:5432/booking
+    username: booking
+    password: booking
+
+  mail:
+    host: localhost
+    port: 1025
+    username:
+    password:
+    properties.mail.smtp.auth: false
+    properties.mail.smtp.starttls.enable: false
+
+  jpa:
+    hibernate:
+      ddl-auto: validate
+      entity-manager-factory-interface: jakarta.persistence.EntityManagerFactory
+
+  liquibase:
+    change-log: classpath:db/changelog/db.changelog-master.xml
+
+booking:
+  scheduler:
+    fixed-delay-ms: 50000
+    timeout-minutes: 15
